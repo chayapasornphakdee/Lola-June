@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lola & June — Badge Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@600;700&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --butter:  #FFF3C4;
+    --peach:   #FFBFA3;
+    --pink:    #F7A8C4;
+    --lilac:   #C9B8E8;
+    --mint:    #A8DDD1;
+    --coral:   #FF7F6B;
+    --berry:   #C0527A;
+    --ink:     #1E1020;
+    --white:   #FFFDF9;
+  }
+
+  body {
+    background: var(--butter);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding: 60px 24px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .label {
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: var(--berry);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  /* ══════════════════════════════
+     MAIN BADGE — Large
+  ══════════════════════════════ */
+  .badge-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  .badge {
+    width: 320px;
+    height: 320px;
+    background: var(--pink);
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 8px 8px 0 var(--ink);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .badge:hover {
+    transform: rotate(-4deg) scale(1.03);
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+
+  .badge-ring {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 20s linear infinite;
+  }
+
+  .badge-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .b-lola {
+    font-family: 'Pacifico', cursive;
+    font-size: 70px;
+    color: var(--white);
+    -webkit-text-stroke: 2.5px var(--ink);
+    text-shadow: 4px 5px 0 var(--ink);
+    line-height: 1;
+  }
+
+  .b-amp {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--butter);
+    letter-spacing: 0.15em;
+    line-height: 1.2;
+  }
+
+  .b-june {
+    font-family: 'Pacifico', cursive;
+    font-size: 70px;
+    color: var(--lilac);
+    -webkit-text-stroke: 2.5px var(--ink);
+    text-shadow: 4px 5px 0 var(--ink);
+    line-height: 1;
+  }
+
+  /* ── COLOR VARIANTS ── */
+  .variants {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+  }
+
+  .badge-sm {
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 5px 0 var(--ink);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .badge-sm:hover {
+    transform: rotate(-5deg) scale(1.06);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .badge-sm .badge-ring-sm {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 22s linear infinite;
+  }
+
+  .badge-sm .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    z-index: 1;
+  }
+
+  .badge-sm .sm-lola {
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    color: var(--white);
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow: 2px 3px 0 var(--ink);
+    line-height: 1;
+  }
+
+  .badge-sm .sm-amp {
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--butter);
+    letter-spacing: 0.1em;
+  }
+
+  .badge-sm .sm-june {
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    color: var(--lilac);
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow: 2px 3px 0 var(--ink);
+    line-height: 1;
+  }
+
+  /* variant colors */
+  .v-pink  { background: var(--pink); }
+  .v-mint  { background: var(--mint); }
+  .v-peach { background: var(--peach); }
+  .v-ink   { background: var(--ink); border-color: var(--pink); box-shadow: 5px 5px 0 var(--pink); }
+  .v-ink .sm-lola { color: var(--butter); }
+  .v-ink .sm-june { color: var(--pink); }
+  .v-ink .sm-amp  { color: var(--coral); }
+
+  /* ── TAG BELOW ── */
+  .v1-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    background: var(--mint);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 5px 20px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-1.5deg);
+    margin-top: -8px;
+    animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+
+  <p class="label">✦ Primary Logo ✦</p>
+
+  <div class="badge-wrap">
+    <div class="badge">
+      <svg class="badge-ring" viewBox="0 0 320 320">
+        <defs>
+          <path id="c1" d="M 160,160 m -118,0 a 118,118 0 1,1 236,0 a 118,118 0 1,1 -236,0"/>
+        </defs>
+        <text font-family="DM Sans, sans-serif" font-size="9.5" fill="#1E1020" font-weight="300" letter-spacing="9">
+          <textPath href="#c1">✦ CUTE STUFF ✦ GOOD VIBES ✦ LOLA & JUNE ✦ PARIS ✦</textPath>
+        </text>
+      </svg>
+      <div class="badge-inner">
+        <div class="b-lola">Lola</div>
+        <div class="b-amp">— & —</div>
+        <div class="b-june">June</div>
+      </div>
+    </div>
+    <div class="v1-tag">✨ fashion for the fun girls ✨</div>
+  </div>
+
+  <p class="label">Color Variants</p>
+
+  <div class="variants">
+
+    <!-- Pink -->
+    <div class="badge-sm v-pink">
+      <svg class="badge-ring-sm" viewBox="0 0 150 150">
+        <defs><path id="c2" d="M 75,75 m -55,0 a 55,55 0 1,1 110,0 a 55,55 0 1,1 -110,0"/></defs>
+        <text font-family="DM Sans" font-size="7" fill="#1E1020" letter-spacing="5.2">
+          <textPath href="#c2">✦ LOLA & JUNE ✦ PARIS ✦</textPath>
+        </text>
+      </svg>
+      <div class="inner">
+        <div class="sm-lola">Lola</div>
+        <div class="sm-amp">— & —</div>
+        <div class="sm-june">June</div>
+      </div>
+    </div>
+
+    <!-- Mint -->
+    <div class="badge-sm v-mint">
+      <svg class="badge-ring-sm" viewBox="0 0 150 150">
+        <defs><path id="c3" d="M 75,75 m -55,0 a 55,55 0 1,1 110,0 a 55,55 0 1,1 -110,0"/></defs>
+        <text font-family="DM Sans" font-size="7" fill="#1E1020" letter-spacing="5.2">
+          <textPath href="#c3">✦ LOLA & JUNE ✦ PARIS ✦</textPath>
+        </text>
+      </svg>
+      <div class="inner">
+        <div class="sm-lola">Lola</div>
+        <div class="sm-amp">— & —</div>
+        <div class="sm-june">June</div>
+      </div>
+    </div>
+
+    <!-- Peach -->
+    <div class="badge-sm v-peach">
+      <svg class="badge-ring-sm" viewBox="0 0 150 150">
+        <defs><path id="c4" d="M 75,75 m -55,0 a 55,55 0 1,1 110,0 a 55,55 0 1,1 -110,0"/></defs>
+        <text font-family="DM Sans" font-size="7" fill="#1E1020" letter-spacing="5.2">
+          <textPath href="#c4">✦ LOLA & JUNE ✦ PARIS ✦</textPath>
+        </text>
+      </svg>
+      <div class="inner">
+        <div class="sm-lola">Lola</div>
+        <div class="sm-amp">— & —</div>
+        <div class="sm-june">June</div>
+      </div>
+    </div>
+
+    <!-- Dark -->
+    <div class="badge-sm v-ink">
+      <svg class="badge-ring-sm" viewBox="0 0 150 150">
+        <defs><path id="c5" d="M 75,75 m -55,0 a 55,55 0 1,1 110,0 a 55,55 0 1,1 -110,0"/></defs>
+        <text font-family="DM Sans" font-size="7" fill="#F7A8C4" letter-spacing="5.2">
+          <textPath href="#c5">✦ LOLA & JUNE ✦ PARIS ✦</textPath>
+        </text>
+      </svg>
+      <div class="inner">
+        <div class="sm-lola">Lola</div>
+        <div class="sm-amp">— & —</div>
+        <div class="sm-june">June</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
